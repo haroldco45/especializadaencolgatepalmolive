@@ -1,1 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especializada Colgate - Megaceites</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --colgate-red: #f00000; /* Rojo característico de la marca */
+            --white: #ffffff;
+            --light-gray: #f4f4f4;
+            --dark-gray: #333;
+        }
 
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+        }
+
+        header {
+            background-color: var(--colgate-red);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header img {
+            max-width: 180px; /* Logo colgate.PNG */
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--colgate-red);
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-info {
+            background: #fff5f5;
+            padding: 15px;
+            border-left: 5px solid var(--colgate-red);
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background-color: var(--colgate-red);
+            color: white;
+            padding: 15px;
+            border: none;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #d60000;
+            transform: translateY(-2px);
+        }
+
+        .btn-catalog {
+            background-color: #555;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .vibras-logo {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #00b894; /* Color positivo */
+        }
+
+        #location-status {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="colgate.PNG" alt="Colgate Logo">
+</header>
+
+<div class="container">
+    <div class="contact-info">
+        <strong>Asesora:</strong> Jesica Valencia<br>
+        <strong>WhatsApp:</strong> 311 310 1711
+    </div>
+
+    <h2>Planilla Maestra de Pedidos</h2>
+    
+    <form id="orderForm">
+        <label for="service">Servicio requerido:</label>
+        <select id="service" required>
+            <option value="Cotización">Solicitar Cotización</option>
+            <option value="Pedido">Toma de Pedido</option>
+            <option value="Consulta">Consulta Técnica sobre Catálogo</option>
+        </select>
+
+        <label for="name">Nombre del Cliente / Negocio:</label>
+        <input type="text" id="name" placeholder="Ej: Tienda La Esquina" required>
+
+        <label for="address">Dirección:</label>
+        <input type="text" id="address" placeholder="Calle, Barrio, Ciudad" required>
+
+        <label for="phone">Celular de contacto:</label>
+        <input type="tel" id="phone" placeholder="310..." required>
+
+        <label for="obs">Observaciones / Pedido:</label>
+        <textarea id="obs" rows="4" placeholder="Escribe aquí los productos o dudas..."></textarea>
+
+        <input type="hidden" id="gps-coords" value="No proporcionada">
+        <p id="location-status">Ubicación GPS: Pendiente...</p>
+
+        <button type="button" class="btn" onclick="sendToWhatsApp()">ENVIAR A WHATSAPP</button>
+        <button type="button" class="btn btn-catalog" onclick="window.open('colgate.pdf', '_blank')">VER CATÁLOGO 2026</button>
+    </form>
+</div>
+
+<footer>
+    <p>© 2026 Especializada Colgate - Megaceites. Todos los derechos reservados.</p>
+    <p class="vibras-logo">App desarrollada por Vibras Positivas</p>
+</footer>
+
+<script>
+    // Control de Suscripción Invisible (Simple Token check)
+    const isSubscribed = true; // Aquí se podría validar contra una DB
+
+    // Capturar GPS al cargar
+    window.onload = function() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                document.getElementById('gps-coords').value = 
+                    `https://www.google.com/maps?q=${position.coords.latitude},${position.coords.longitude}`;
+                document.getElementById('location-status').innerText = "📍 Ubicación capturada con éxito";
+            }, function() {
+                document.getElementById('location-status').innerText = "❌ GPS no permitido";
+            });
+        }
+    };
+
+    function sendToWhatsApp() {
+        if (!isSubscribed) {
+            alert("Suscripción no válida.");
+            return;
+        }
+
+        const service = document.getElementById('service').value;
+        const name = document.getElementById('name').value;
+        const address = document.getElementById('address').value;
+        const phone = document.getElementById('phone').value;
+        const obs = document.getElementById('obs').value;
+        const gps = document.getElementById('gps-coords').value;
+
+        const message = `*NUEVO PEDIDO - ESPECIALIZADA COLGATE*%0A` +
+                        `--------------------------------%0A` +
+                        `*Servicio:* ${service}%0A` +
+                        `*Cliente:* ${name}%0A` +
+                        `*Dirección:* ${address}%0A` +
+                        `*Celular:* ${phone}%0A` +
+                        `*Observaciones:* ${obs}%0A` +
+                        `*Ubicación:* ${gps}%0A` +
+                        `--------------------------------%0A` +
+                        `_Enviado desde la App de Vibras Positivas_`;
+
+        const whatsappNumber = "573113101711";
+        window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
