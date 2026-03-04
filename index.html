@@ -2,12 +2,21 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Especializada Colgate Palmolive</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f00000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Colgate App">
+    <link rel="apple-touch-icon" href="colgate.PNG">
+
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --colgate-red: #f00000; /* Rojo característico de la marca */
+            --colgate-red: #f00000;
             --white: #ffffff;
             --light-gray: #f4f4f4;
             --dark-gray: #333;
@@ -19,6 +28,8 @@
             padding: 0;
             background-color: var(--light-gray);
             color: var(--dark-gray);
+            /* Evita el scroll horizontal y mejora el feeling de app */
+            overflow-x: hidden;
         }
 
         header {
@@ -26,25 +37,39 @@
             padding: 20px;
             text-align: center;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         header img {
-            max-width: 180px; /* Logo colgate.PNG */
+            max-width: 150px;
+            height: auto;
         }
 
         .container {
-            max-width: 600px;
-            margin: 20px auto;
+            max-width: 500px;
+            margin: 15px auto;
             padding: 20px;
             background: var(--white);
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Estilo responsivo para celular */
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+                border-radius: 12px;
+            }
+            h2 { font-size: 1.3rem; }
         }
 
         h2 {
             color: var(--colgate-red);
             text-align: center;
-            font-size: 1.5rem;
+            margin-top: 0;
         }
 
         .contact-info {
@@ -52,42 +77,45 @@
             padding: 15px;
             border-left: 5px solid var(--colgate-red);
             margin-bottom: 20px;
-            border-radius: 4px;
+            border-radius: 8px;
+            font-size: 0.9rem;
         }
 
         label {
             display: block;
             margin-top: 15px;
             font-weight: bold;
+            font-size: 0.9rem;
         }
 
         input, textarea, select {
             width: 100%;
             padding: 12px;
             margin-top: 5px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
             box-sizing: border-box;
-            font-size: 1rem;
+            font-size: 16px; /* Evita zoom automático en iPhone */
         }
 
         .btn {
             background-color: var(--colgate-red);
             color: white;
-            padding: 15px;
+            padding: 16px;
             border: none;
             width: 100%;
-            border-radius: 8px;
-            font-size: 1.1rem;
+            border-radius: 10px;
+            font-size: 1rem;
             font-weight: bold;
             cursor: pointer;
-            margin-top: 25px;
-            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 20px;
+            transition: 0.3s;
+            text-transform: uppercase;
         }
 
-        .btn:hover {
+        .btn:active {
+            transform: scale(0.98);
             background-color: #d60000;
-            transform: translateY(-2px);
         }
 
         .btn-catalog {
@@ -97,21 +125,22 @@
 
         footer {
             text-align: center;
-            padding: 20px;
-            font-size: 0.8rem;
-            color: #777;
+            padding: 30px 20px;
+            font-size: 0.75rem;
+            color: #888;
         }
 
         .vibras-logo {
-            margin-top: 10px;
+            margin-top: 8px;
             font-weight: bold;
-            color: #00b894; /* Color positivo */
+            color: #00b894;
         }
 
         #location-status {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: #666;
-            margin-top: 5px;
+            margin-top: 8px;
+            text-align: center;
         }
     </style>
 </head>
@@ -127,14 +156,14 @@
         <strong>WhatsApp:</strong> 311 310 1711
     </div>
 
-    <h2>Planilla Maestra de Pedidos</h2>
+    <h2>Planilla de Pedidos</h2>
     
     <form id="orderForm">
         <label for="service">Servicio requerido:</label>
         <select id="service" required>
-            <option value="Cotización">Solicitar Cotización</option>
             <option value="Pedido">Toma de Pedido</option>
-            <option value="Consulta">Consulta Técnica sobre Catálogo</option>
+            <option value="Cotización">Solicitar Cotización</option>
+            <option value="Consulta">Consulta Técnica</option>
         </select>
 
         <label for="name">Nombre del Cliente / Negocio:</label>
@@ -144,47 +173,41 @@
         <input type="text" id="address" placeholder="Calle, Barrio, Ciudad" required>
 
         <label for="phone">Celular de contacto:</label>
-        <input type="tel" id="phone" placeholder="310..." required>
+        <input type="tel" id="phone" placeholder="311..." required>
 
         <label for="obs">Observaciones / Pedido:</label>
-        <textarea id="obs" rows="4" placeholder="Escribe aquí los productos o dudas..."></textarea>
+        <textarea id="obs" rows="4" placeholder="Escribe aquí los productos..."></textarea>
 
         <input type="hidden" id="gps-coords" value="No proporcionada">
-        <p id="location-status">Ubicación GPS: Pendiente...</p>
+        <p id="location-status">📍 Localizando GPS...</p>
 
-        <button type="button" class="btn" onclick="sendToWhatsApp()">ENVIAR A WHATSAPP</button>
+        <button type="button" class="btn" onclick="sendToWhatsApp()">ENVIAR PEDIDO</button>
         <button type="button" class="btn btn-catalog" onclick="window.open('colgate.pdf', '_blank')">VER CATÁLOGO 2026</button>
     </form>
 </div>
 
 <footer>
-    <p>© 2026 Especializada Colgate Palmolive. Todos los derechos reservados.</p>
-    <p class="vibras-logo">App desarrollada por Vibras Positivas</p>
+    <p>© 2026 Especializada Colgate Palmolive</p>
+    <p class="vibras-logo">Desarrollado por Vibras Positivas</p>
 </footer>
 
 <script>
-    // Control de Suscripción Invisible (Simple Token check)
-    const isSubscribed = true; // Aquí se podría validar contra una DB
-
-    // Capturar GPS al cargar
+    // Capturar GPS automáticamente
     window.onload = function() {
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(function(position) {
-                document.getElementById('gps-coords').value = 
-                    `https://www.google.com/maps?q=${position.coords.latitude},${position.coords.longitude}`;
-                document.getElementById('location-status').innerText = "📍 Ubicación capturada con éxito";
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+                // Corrección de la URL de Google Maps
+                document.getElementById('gps-coords').value = `https://www.google.com/maps?q=${lat},${lon}`;
+                document.getElementById('location-status').innerText = "✅ Ubicación capturada con éxito";
             }, function() {
-                document.getElementById('location-status').innerText = "❌ GPS no permitido";
+                document.getElementById('location-status').innerText = "❌ GPS no activado";
             });
         }
     };
 
     function sendToWhatsApp() {
-        if (!isSubscribed) {
-            alert("Suscripción no válida.");
-            return;
-        }
-
         const service = document.getElementById('service').value;
         const name = document.getElementById('name').value;
         const address = document.getElementById('address').value;
@@ -192,16 +215,22 @@
         const obs = document.getElementById('obs').value;
         const gps = document.getElementById('gps-coords').value;
 
-        const message = `*NUEVO PEDIDO - ESPECIALIZADA COLGATE PALMOLIVE*%0A` +
+        // Validar campos básicos
+        if(!name || !address || !phone) {
+            alert("Por favor completa los campos obligatorios.");
+            return;
+        }
+
+        const message = `*NUEVO PEDIDO - COLGATE*%0A` +
                         `--------------------------------%0A` +
                         `*Servicio:* ${service}%0A` +
                         `*Cliente:* ${name}%0A` +
                         `*Dirección:* ${address}%0A` +
                         `*Celular:* ${phone}%0A` +
-                        `*Observaciones:* ${obs}%0A` +
+                        `*Pedido:* ${obs}%0A` +
                         `*Ubicación:* ${gps}%0A` +
                         `--------------------------------%0A` +
-                        `_Enviado desde la App de Vibras Positivas_`;
+                        `_Enviado desde la App Oficial_`;
 
         const whatsappNumber = "573113101711";
         window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
