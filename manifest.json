@@ -1,0 +1,21 @@
+{
+  "short_name": "Colgate App",
+  "name": "Especializada Colgate Palmolive",
+  "icons": [
+    {
+      "src": "colgate.PNG",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "colgate.PNG",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "index.html",
+  "background_color": "#f00000",
+  "theme_color": "#f00000",
+  "display": "standalone",
+  "orientation": "portrait"
+}
